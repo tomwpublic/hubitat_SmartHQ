@@ -38,7 +38,10 @@ def webSocketStatus(String message)
     {
         state.reconnectDelay = 1
         setWasExpectedClose(false)
-        
+
+        subscribe_all()
+        get_appliance_list()
+
         return
     }
     else if(reInitStrings.findAll { message?.contains(it) })

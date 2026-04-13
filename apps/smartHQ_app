@@ -127,8 +127,6 @@ def initialize()
         logDebug ("wssInfo = ${wssInfo}")
 
         openEventSocket(wssInfo?.endpoint)
-        subscribe_all()
-        get_appliance_list()
     }
     catch(java.net.UnknownHostException e)
     {
@@ -147,6 +145,8 @@ def initialize()
     catch(Exception e)
     {
         logDebug("${currentOp} failed (2): ${e}")
+
+        reinitialize()
         return
     }
 }
@@ -177,9 +177,15 @@ def closeEventSocket()
 
 def sendWssMap(msg)
 {
-    def msgJson = groovy.json.JsonOutput.toJson(msg)
-
-    interfaces.webSocket.sendMessage(msgJson)
+    try
+    {
+        def msgJson = groovy.json.JsonOutput.toJson(msg)
+        interfaces.webSocket.sendMessage(msgJson)
+    }
+    catch (Exception e)
+    {
+        logDebug("sendWssMap error: ${e.message}")
+    }
 }
 
 //
